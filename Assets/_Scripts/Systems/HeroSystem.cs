@@ -103,6 +103,12 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             hero.RemoveStatusEffect(StatusEffectType.BLEED, 1);
         }
+
+        int weakStacks = hero.GetStatusEffectStacks(StatusEffectType.WEAK);
+        if (weakStacks > 0)
+        {
+            hero.RemoveStatusEffect(StatusEffectType.WEAK, 1);
+        }
     }
 
     private IEnumerator KillHeroPerformer(KillHeroGA killHeroGA)

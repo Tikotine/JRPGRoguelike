@@ -14,8 +14,8 @@ public class EnemyView : CombatantView
         SetupBase(enemyData.Health, enemyData.Image, enemyData.Speed, enemyData.ActionBarImage);
     }
 
-    private void UpdateAttackText()
+    public void UpdateAttackText()
     { 
-        attackText.text = "ATK: " + AttackPower;
+        attackText.text = "ATK: " + GetDamageAfterWeak(AttackPower);
     }
 }

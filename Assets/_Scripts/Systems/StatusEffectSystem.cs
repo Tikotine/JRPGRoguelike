@@ -19,6 +19,10 @@ public class StatusEffectSystem : MonoBehaviour
         foreach (var target in addStatusEffectGA.Targets)
         {
             target.AddStatusEffect(addStatusEffectGA.StatusEffectType, addStatusEffectGA.StackCount);
+            if (addStatusEffectGA.StatusEffectType == StatusEffectType.WEAK)
+            {
+                WeakSystem.Instance.SpawnWeakVFX(target.transform.position);
+            }
             yield return null; //ADD VFX FOR ADDING STATUS EFFECTS HERE
         }
     }

@@ -6,5 +6,6 @@ public enum StatusEffectType
     ARMOR,
     BURN,
     POISON,
-    BLEED
+    BLEED,
+    WEAK
 }

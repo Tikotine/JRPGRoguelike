@@ -79,6 +79,12 @@ public class EnemySystem : Singleton<EnemySystem>
         {
             enemy.RemoveStatusEffect(StatusEffectType.BLEED, 1);
         }
+
+        int weakStacks = enemy.GetStatusEffectStacks(StatusEffectType.WEAK);
+        if (weakStacks > 0)
+        {
+            enemy.RemoveStatusEffect(StatusEffectType.WEAK, 1);
+        }
     }
 
     private IEnumerator AttackHeroPerformer(AttackHeroGA attackHeroGA)

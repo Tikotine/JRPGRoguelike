@@ -94,6 +94,7 @@ public class CombatantView : MonoBehaviour
         }
 
         statusEffectsUI.UpdateStatusEffectUI(type, GetStatusEffectStacks(type));
+        RefreshEnemyAttackText(type);
     }
 
     //Remove a stack amount if we have the status effect type, and remove the type if there are no more stacks
@@ -110,6 +111,26 @@ public class CombatantView : MonoBehaviour
         }
 
         statusEffectsUI.UpdateStatusEffectUI(type, GetStatusEffectStacks(type));
+        RefreshEnemyAttackText(type);
+    }
+
+    //Weak cuts the damage this character deals by 25%. Stacks only say the effect is active.
+    public int GetDamageAfterWeak(int amount)
+    {
+        if (GetStatusEffectStacks(StatusEffectType.WEAK) <= 0)
+        {
+            return amount;
+        }
+
+        return (int)System.Math.Round(amount * 0.75f, System.MidpointRounding.AwayFromZero);
+    }
+
+    private void RefreshEnemyAttackText(StatusEffectType type)
+    {
+        if (type == StatusEffectType.WEAK && this is EnemyView enemyView)
+        {
+            enemyView.UpdateAttackText();
+        }
     }
 
     public int GetStatusEffectStacks(StatusEffectType type)
