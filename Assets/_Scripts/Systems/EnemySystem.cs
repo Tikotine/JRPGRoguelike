@@ -37,11 +37,11 @@ public class EnemySystem : Singleton<EnemySystem>
     {
         foreach (var enemy in enemyBoardView.EnemyViews)    //Create a GA for each enemy we have
         {
-            int burnStacks = enemy.GetStatusEffectStacks(StatusEffectType.BURN);
-            if (burnStacks > 0)
+            int poisonStacks = enemy.GetStatusEffectStacks(StatusEffectType.POISON);
+            if (poisonStacks > 0)
             { 
-                ApplyBurnGA applyBurnGA = new(burnStacks, enemy);
-                ActionSystem.Instance.AddReaction(applyBurnGA);
+                ApplyPoisonGA applyPoisonGA = new(poisonStacks, enemy);
+                ActionSystem.Instance.AddReaction(applyPoisonGA);
             }
 
             HeroView target = GetRandomLivingHero();
@@ -54,15 +54,15 @@ public class EnemySystem : Singleton<EnemySystem>
         yield return null;
     }
 
-    //The action bar asks one enemy to act. Burn ticks first, then they attack.
+    //The action bar asks one enemy to act. Poison ticks first, then they attack.
     private IEnumerator EnemyActPerformer(EnemyActGA enemyActGA)
     {
         EnemyView enemy = enemyActGA.Enemy;
-        int burnStacks = enemy.GetStatusEffectStacks(StatusEffectType.BURN);
-        if (burnStacks > 0)
+        int poisonStacks = enemy.GetStatusEffectStacks(StatusEffectType.POISON);
+        if (poisonStacks > 0)
         {
-            ApplyBurnGA applyBurnGA = new(burnStacks, enemy);
-            ActionSystem.Instance.AddReaction(applyBurnGA);
+            ApplyPoisonGA applyPoisonGA = new(poisonStacks, enemy);
+            ActionSystem.Instance.AddReaction(applyPoisonGA);
         }
 
         HeroView target = GetRandomLivingHero();

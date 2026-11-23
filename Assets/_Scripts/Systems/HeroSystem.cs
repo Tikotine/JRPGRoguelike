@@ -67,7 +67,7 @@ public class HeroSystem : Singleton<HeroSystem>
     }
 
     //Reactions
-    //Discard when that hero's turn ends. Draw and burn when their next turn starts.
+    //Discard when that hero's turn ends. Draw and carry out status effects when their next turn starts.
     private void HeroTurnEndReaction(HeroTurnEndGA heroTurnEndGA)
     {
         Debug.Log("Hero Turn End");
@@ -81,11 +81,11 @@ public class HeroSystem : Singleton<HeroSystem>
         activeHero = hero;
         CardSystem.Instance.SetActiveHero(hero);
 
-        int burnStacks = hero.GetStatusEffectStacks(StatusEffectType.BURN);
-        if (burnStacks > 0)
+        int poisonStacks = hero.GetStatusEffectStacks(StatusEffectType.POISON);
+        if (poisonStacks > 0)
         { 
-            ApplyBurnGA applyBurnGA = new(burnStacks, hero);
-            ActionSystem.Instance.AddReaction(applyBurnGA);
+            ApplyPoisonGA applyPoisonGA = new(poisonStacks, hero);
+            ActionSystem.Instance.AddReaction(applyPoisonGA);
         }
 
         Debug.Log("Hero Turn Start");
