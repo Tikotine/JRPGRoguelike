@@ -62,6 +62,19 @@ public class CombatantView : MonoBehaviour
             }
         }
 
+        //Bleed adds damage equal to its stacks whenever this character loses health, then plays its VFX.
+        int bleedStacks = GetStatusEffectStacks(StatusEffectType.BLEED);
+        if (remainingDamage > 0 && bleedStacks > 0)
+        {
+            CurrentHealth -= bleedStacks;
+            if (CurrentHealth < 0)
+            {
+                CurrentHealth = 0;
+            }
+
+            BleedSystem.Instance.SpawnBleedVFX(transform.position);
+        }
+
         //Game Feel
         transform.DOShakePosition(0.2f, 0.5f);  //Shake sprite on damage taken
         UpdateHealthText();

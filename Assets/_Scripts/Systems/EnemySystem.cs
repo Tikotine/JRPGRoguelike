@@ -37,12 +37,7 @@ public class EnemySystem : Singleton<EnemySystem>
     {
         foreach (var enemy in enemyBoardView.EnemyViews)    //Create a GA for each enemy we have
         {
-            int poisonStacks = enemy.GetStatusEffectStacks(StatusEffectType.POISON);
-            if (poisonStacks > 0)
-            { 
-                ApplyPoisonGA applyPoisonGA = new(poisonStacks, enemy);
-                ActionSystem.Instance.AddReaction(applyPoisonGA);
-            }
+            CheckStartOfTurnStatusEffects(enemy);
 
             HeroView target = GetRandomLivingHero();
             if (target != null)
@@ -58,12 +53,7 @@ public class EnemySystem : Singleton<EnemySystem>
     private IEnumerator EnemyActPerformer(EnemyActGA enemyActGA)
     {
         EnemyView enemy = enemyActGA.Enemy;
-        int poisonStacks = enemy.GetStatusEffectStacks(StatusEffectType.POISON);
-        if (poisonStacks > 0)
-        {
-            ApplyPoisonGA applyPoisonGA = new(poisonStacks, enemy);
-            ActionSystem.Instance.AddReaction(applyPoisonGA);
-        }
+        CheckStartOfTurnStatusEffects(enemy);
 
         HeroView target = GetRandomLivingHero();
         if (target != null)
@@ -72,6 +62,23 @@ public class EnemySystem : Singleton<EnemySystem>
             ActionSystem.Instance.AddReaction(attackHeroGA);
         }
         yield return null;
+    }
+
+    //Status effects that resolve when this enemy's turn starts.
+    private void CheckStartOfTurnStatusEffects(EnemyView enemy)
+    {
+        int poisonStacks = enemy.GetStatusEffectStacks(StatusEffectType.POISON);
+        if (poisonStacks > 0)
+        {
+            ApplyPoisonGA applyPoisonGA = new(poisonStacks, enemy);
+            ActionSystem.Instance.AddReaction(applyPoisonGA);
+        }
+
+        int bleedStacks = enemy.GetStatusEffectStacks(StatusEffectType.BLEED);
+        if (bleedStacks > 0)
+        {
+            enemy.RemoveStatusEffect(StatusEffectType.BLEED, 1);
+        }
     }
 
     private IEnumerator AttackHeroPerformer(AttackHeroGA attackHeroGA)

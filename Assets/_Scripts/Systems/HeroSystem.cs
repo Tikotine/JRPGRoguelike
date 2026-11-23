@@ -81,6 +81,16 @@ public class HeroSystem : Singleton<HeroSystem>
         activeHero = hero;
         CardSystem.Instance.SetActiveHero(hero);
 
+        CheckStartOfTurnStatusEffects(hero);
+
+        Debug.Log("Hero Turn Start");
+        DrawCardsGA drawCardsGA = new(freshHandCardCount);
+        ActionSystem.Instance.AddReaction(drawCardsGA);
+    }
+
+    //Status effects that resolve when this hero's turn starts.
+    private void CheckStartOfTurnStatusEffects(HeroView hero)
+    {
         int poisonStacks = hero.GetStatusEffectStacks(StatusEffectType.POISON);
         if (poisonStacks > 0)
         { 
@@ -88,9 +98,11 @@ public class HeroSystem : Singleton<HeroSystem>
             ActionSystem.Instance.AddReaction(applyPoisonGA);
         }
 
-        Debug.Log("Hero Turn Start");
-        DrawCardsGA drawCardsGA = new(freshHandCardCount);
-        ActionSystem.Instance.AddReaction(drawCardsGA);
+        int bleedStacks = hero.GetStatusEffectStacks(StatusEffectType.BLEED);
+        if (bleedStacks > 0)
+        {
+            hero.RemoveStatusEffect(StatusEffectType.BLEED, 1);
+        }
     }
 
     private IEnumerator KillHeroPerformer(KillHeroGA killHeroGA)

@@ -19,11 +19,7 @@ MonoBehaviour:
   <Deck>k__BackingField:
   - {fileID: 11400000, guid: cac6f77eb128dd84ca8f4447490dd7a8, type: 2}
   - {fileID: 11400000, guid: cac6f77eb128dd84ca8f4447490dd7a8, type: 2}
-  - {fileID: 11400000, guid: cac6f77eb128dd84ca8f4447490dd7a8, type: 2}
-  - {fileID: 11400000, guid: cac6f77eb128dd84ca8f4447490dd7a8, type: 2}
-  - {fileID: 11400000, guid: cac6f77eb128dd84ca8f4447490dd7a8, type: 2}
   - {fileID: 11400000, guid: 80703d58936973e4f86cff1ecc60478d, type: 2}
   - {fileID: 11400000, guid: 80703d58936973e4f86cff1ecc60478d, type: 2}
-  - {fileID: 11400000, guid: 80703d58936973e4f86cff1ecc60478d, type: 2}
-  - {fileID: 11400000, guid: 80703d58936973e4f86cff1ecc60478d, type: 2}
-  - {fileID: 11400000, guid: 80703d58936973e4f86cff1ecc60478d, type: 2}
+  - {fileID: 11400000, guid: cc0ce0352c386c34da48c5cdbcf1acc8, type: 2}
+  - {fileID: 11400000, guid: cc0ce0352c386c34da48c5cdbcf1acc8, type: 2}

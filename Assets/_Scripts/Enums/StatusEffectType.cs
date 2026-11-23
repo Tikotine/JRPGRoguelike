@@ -5,5 +5,6 @@ public enum StatusEffectType
     //This class represents the type of the status effect
     ARMOR,
     BURN,
-    POISON
+    POISON,
+    BLEED
 }
