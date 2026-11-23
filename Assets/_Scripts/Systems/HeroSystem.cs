@@ -82,6 +82,7 @@ public class HeroSystem : Singleton<HeroSystem>
         CardSystem.Instance.SetActiveHero(hero);
 
         CheckStartOfTurnStatusEffects(hero);
+        EnemySystem.Instance.RefreshAttackTexts();
 
         Debug.Log("Hero Turn Start");
         DrawCardsGA drawCardsGA = new(freshHandCardCount);
@@ -109,6 +110,12 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             hero.RemoveStatusEffect(StatusEffectType.WEAK, 1);
         }
+
+        int vulnerableStacks = hero.GetStatusEffectStacks(StatusEffectType.VULNERABLE);
+        if (vulnerableStacks > 0)
+        {
+            hero.RemoveStatusEffect(StatusEffectType.VULNERABLE, 1);
+        }
     }
 
     private IEnumerator KillHeroPerformer(KillHeroGA killHeroGA)
@@ -118,6 +125,7 @@ public class HeroSystem : Singleton<HeroSystem>
             activeHero = null;
         }
 
+        EnemySystem.Instance.RefreshAttackTexts();
         yield return heroBoardView.RemoveHero(killHeroGA.HeroView);
     }
 }

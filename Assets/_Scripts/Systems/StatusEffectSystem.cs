@@ -23,6 +23,10 @@ public class StatusEffectSystem : MonoBehaviour
             {
                 WeakSystem.Instance.SpawnWeakVFX(target.transform.position);
             }
+            if (addStatusEffectGA.StatusEffectType == StatusEffectType.VULNERABLE)
+            {
+                VulnerableSystem.Instance.SpawnVulnerableVFX(target.transform.position);
+            }
             yield return null; //ADD VFX FOR ADDING STATUS EFFECTS HERE
         }
     }

@@ -91,6 +91,7 @@ MonoBehaviour:
   poisonSprite: {fileID: 21300000, guid: c285225a13180dc44a06be6e84c71f66, type: 3}
   bleedSprite: {fileID: 0}
   weakSprite: {fileID: 0}
+  vulnerableSprite: {fileID: 0}
 --- !u!222 &6686522389388968661
 CanvasRenderer:
   m_ObjectHideFlags: 0

@@ -7,5 +7,6 @@ public enum StatusEffectType
     BURN,
     POISON,
     BLEED,
-    WEAK
+    WEAK,
+    VULNERABLE
 }

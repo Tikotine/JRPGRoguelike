@@ -85,6 +85,23 @@ public class EnemySystem : Singleton<EnemySystem>
         {
             enemy.RemoveStatusEffect(StatusEffectType.WEAK, 1);
         }
+
+        int vulnerableStacks = enemy.GetStatusEffectStacks(StatusEffectType.VULNERABLE);
+        if (vulnerableStacks > 0)
+        {
+            enemy.RemoveStatusEffect(StatusEffectType.VULNERABLE, 1);
+        }
+    }
+
+    public void RefreshAttackTexts()
+    {
+        foreach (EnemyView enemy in Enemies)
+        {
+            if (enemy != null)
+            {
+                enemy.UpdateAttackText();
+            }
+        }
     }
 
     private IEnumerator AttackHeroPerformer(AttackHeroGA attackHeroGA)

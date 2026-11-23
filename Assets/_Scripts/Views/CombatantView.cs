@@ -125,11 +125,27 @@ public class CombatantView : MonoBehaviour
         return (int)System.Math.Round(amount * 0.75f, System.MidpointRounding.AwayFromZero);
     }
 
+    //Vulnerable makes this character take 50% more damage from attacks. Stacks only say the effect is active.
+    public int GetDamageAfterVulnerable(int amount)
+    {
+        if (GetStatusEffectStacks(StatusEffectType.VULNERABLE) <= 0)
+        {
+            return amount;
+        }
+
+        return (int)System.Math.Round(amount * 1.5f, System.MidpointRounding.AwayFromZero);
+    }
+
     private void RefreshEnemyAttackText(StatusEffectType type)
     {
         if (type == StatusEffectType.WEAK && this is EnemyView enemyView)
         {
             enemyView.UpdateAttackText();
+        }
+
+        if (type == StatusEffectType.VULNERABLE && this is HeroView && EnemySystem.Instance != null)
+        {
+            EnemySystem.Instance.RefreshAttackTexts();
         }
     }
 

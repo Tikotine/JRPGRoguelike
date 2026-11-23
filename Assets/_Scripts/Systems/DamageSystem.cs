@@ -19,7 +19,7 @@ public class DamageSystem : MonoBehaviour
         int damage = dealDamageGA.Caster != null ? dealDamageGA.Caster.GetDamageAfterWeak(dealDamageGA.Amount) : dealDamageGA.Amount;
         foreach (var target in dealDamageGA.Targets)
         {
-            target.Damage(damage);
+            target.Damage(target.GetDamageAfterVulnerable(damage));
 
             Instantiate(damageVFX, target.transform.position, Quaternion.identity); //HIT MARKERS
             yield return new WaitForSeconds(0.15f); //WAIT AFTER THE ATTACK. CHANGE LATER

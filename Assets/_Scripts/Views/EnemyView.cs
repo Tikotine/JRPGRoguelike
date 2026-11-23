@@ -15,7 +15,14 @@ public class EnemyView : CombatantView
     }
 
     public void UpdateAttackText()
-    { 
-        attackText.text = "ATK: " + GetDamageAfterWeak(AttackPower);
+    {
+        int damage = GetDamageAfterWeak(AttackPower);
+        HeroView hero = HeroSystem.Instance != null ? HeroSystem.Instance.HeroView : null;
+        if (hero != null)
+        {
+            damage = hero.GetDamageAfterVulnerable(damage);
+        }
+
+        attackText.text = "ATK: " + damage;
     }
 }
