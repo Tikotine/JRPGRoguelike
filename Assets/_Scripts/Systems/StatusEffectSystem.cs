@@ -43,6 +43,18 @@ public class StatusEffectSystem : MonoBehaviour
             {
                 ReinforceSystem.Instance.SpawnReinforceVFX(target.transform.position);
             }
+            if (addStatusEffectGA.StatusEffectType == StatusEffectType.REGENERATION)
+            {
+                RegenerationSystem.Instance.SpawnRegenerationVFX(target.transform.position);
+            }
+            if (addStatusEffectGA.StatusEffectType == StatusEffectType.PLATING)
+            {
+                PlatingSystem.Instance.SpawnPlatingVFX(target.transform.position);
+            }
+            if (addStatusEffectGA.StatusEffectType == StatusEffectType.THORNS)
+            {
+                ThornsSystem.Instance.SpawnThornsVFX(target.transform.position);
+            }
             yield return null; //ADD VFX FOR ADDING STATUS EFFECTS HERE
         }
     }

@@ -16,9 +16,14 @@ public class CombatantView : MonoBehaviour
     public float BaseActionValue => 10000f / Mathf.Max(Speed, 1);
     private Dictionary<StatusEffectType, int> statusEffects = new();
 
-    protected void SetupBase(int health, Sprite image, int speed, Sprite actionBarImage)
+    protected void SetupBase(int health, int maxHealth, Sprite image, int speed, Sprite actionBarImage)
     {
-        MaxHealth = CurrentHealth = health;
+        MaxHealth = maxHealth;
+        CurrentHealth = health;
+        if (CurrentHealth > MaxHealth)
+        {
+            CurrentHealth = MaxHealth;
+        }
         Speed = speed;
         ActionBarImage = actionBarImage;
         spriteRenderer.sprite = image;
@@ -77,6 +82,17 @@ public class CombatantView : MonoBehaviour
 
         //Game Feel
         transform.DOShakePosition(0.2f, 0.5f);  //Shake sprite on damage taken
+        UpdateHealthText();
+    }
+
+    public void Heal(int healAmount)
+    {
+        CurrentHealth += healAmount;
+        if (CurrentHealth > MaxHealth)
+        {
+            CurrentHealth = MaxHealth;
+        }
+
         UpdateHealthText();
     }
 

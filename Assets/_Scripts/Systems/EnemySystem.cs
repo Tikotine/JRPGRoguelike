@@ -103,6 +103,26 @@ public class EnemySystem : Singleton<EnemySystem>
         {
             enemy.RemoveStatusEffect(StatusEffectType.REINFORCE, reinforceStacks);
         }
+
+        int regenerationStacks = enemy.GetStatusEffectStacks(StatusEffectType.REGENERATION);
+        if (regenerationStacks > 0)
+        {
+            enemy.Heal(regenerationStacks);
+            enemy.RemoveStatusEffect(StatusEffectType.REGENERATION, 1);
+        }
+
+        int platingStacks = enemy.GetStatusEffectStacks(StatusEffectType.PLATING);
+        if (platingStacks > 0)
+        {
+            enemy.AddStatusEffect(StatusEffectType.ARMOR, platingStacks);
+            enemy.RemoveStatusEffect(StatusEffectType.PLATING, 1);
+        }
+
+        int thornsStacks = enemy.GetStatusEffectStacks(StatusEffectType.THORNS);
+        if (thornsStacks > 0)
+        {
+            enemy.RemoveStatusEffect(StatusEffectType.THORNS, thornsStacks);
+        }
     }
 
     public void RefreshAttackTexts()

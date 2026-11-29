@@ -11,7 +11,7 @@ public class EnemyView : CombatantView
         Data = enemyData;
         AttackPower = enemyData.AttackPower;
         UpdateAttackText();
-        SetupBase(enemyData.Health, enemyData.Image, enemyData.Speed, enemyData.ActionBarImage);
+        SetupBase(enemyData.Health, enemyData.MaxHealth, enemyData.Image, enemyData.Speed, enemyData.ActionBarImage);
     }
 
     public void UpdateAttackText()

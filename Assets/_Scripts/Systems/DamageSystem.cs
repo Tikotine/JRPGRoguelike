@@ -21,6 +21,16 @@ public class DamageSystem : MonoBehaviour
             int damage = CombatantView.GetDamageAfterStatusEffects(dealDamageGA.Amount, dealDamageGA.Caster, target);
             target.Damage(damage);
 
+            //Thorns deflects its stack count back to the attacker. This is not a new attack, so it does not deflect again.
+            int thornsStacks = target.GetStatusEffectStacks(StatusEffectType.THORNS);
+            CombatantView attacker = dealDamageGA.Caster;
+            bool thornsDamagedAttacker = false;
+            if (thornsStacks > 0 && attacker != null && attacker != target && attacker.CurrentHealth > 0)
+            {
+                attacker.Damage(thornsStacks);
+                thornsDamagedAttacker = true;
+            }
+
             Instantiate(damageVFX, target.transform.position, Quaternion.identity); //HIT MARKERS
             yield return new WaitForSeconds(0.15f); //WAIT AFTER THE ATTACK. CHANGE LATER
 
@@ -38,6 +48,20 @@ public class DamageSystem : MonoBehaviour
                     //Player hero view death
                     //If no more hero views trigger game over
                     KillHeroGA killHeroGA = new(heroView);
+                    ActionSystem.Instance.AddReaction(killHeroGA);
+                }
+            }
+
+            if (thornsDamagedAttacker && attacker.CurrentHealth <= 0)
+            {
+                if (attacker is EnemyView thornsEnemy)
+                {
+                    KillEnemyGA killEnemyGA = new(thornsEnemy);
+                    ActionSystem.Instance.AddReaction(killEnemyGA);
+                }
+                else if (attacker is HeroView thornsHero)
+                {
+                    KillHeroGA killHeroGA = new(thornsHero);
                     ActionSystem.Instance.AddReaction(killHeroGA);
                 }
             }

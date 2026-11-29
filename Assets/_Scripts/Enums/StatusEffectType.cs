@@ -12,5 +12,8 @@ public enum StatusEffectType
     STRENGTH,
     SURGE,
     DEXTERITY,
-    REINFORCE
+    REINFORCE,
+    REGENERATION,
+    PLATING,
+    THORNS
 }

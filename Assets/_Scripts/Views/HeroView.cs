@@ -8,7 +8,7 @@ public class HeroView : CombatantView
     public void Setup(HeroData heroData)
     {
         Data = heroData;
-        SetupBase(heroData.Health, heroData.Image, heroData.Speed, heroData.ActionBarImage);
+        SetupBase(heroData.Health, heroData.MaxHealth, heroData.Image, heroData.Speed, heroData.ActionBarImage);
     }
 
 }

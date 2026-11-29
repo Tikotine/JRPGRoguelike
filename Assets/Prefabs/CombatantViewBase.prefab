@@ -96,6 +96,9 @@ MonoBehaviour:
   surgeSprite: {fileID: 0}
   dexteritySprite: {fileID: 0}
   reinforceSprite: {fileID: 0}
+  regenerationSprite: {fileID: 0}
+  platingSprite: {fileID: 0}
+  thornsSprite: {fileID: 0}
 --- !u!222 &6686522389388968661
 CanvasRenderer:
   m_ObjectHideFlags: 0

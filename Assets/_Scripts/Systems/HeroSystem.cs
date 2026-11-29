@@ -128,6 +128,26 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             hero.RemoveStatusEffect(StatusEffectType.REINFORCE, reinforceStacks);
         }
+
+        int regenerationStacks = hero.GetStatusEffectStacks(StatusEffectType.REGENERATION);
+        if (regenerationStacks > 0)
+        {
+            hero.Heal(regenerationStacks);
+            hero.RemoveStatusEffect(StatusEffectType.REGENERATION, 1);
+        }
+
+        int platingStacks = hero.GetStatusEffectStacks(StatusEffectType.PLATING);
+        if (platingStacks > 0)
+        {
+            hero.AddStatusEffect(StatusEffectType.ARMOR, platingStacks);
+            hero.RemoveStatusEffect(StatusEffectType.PLATING, 1);
+        }
+
+        int thornsStacks = hero.GetStatusEffectStacks(StatusEffectType.THORNS);
+        if (thornsStacks > 0)
+        {
+            hero.RemoveStatusEffect(StatusEffectType.THORNS, thornsStacks);
+        }
     }
 
     private IEnumerator KillHeroPerformer(KillHeroGA killHeroGA)
