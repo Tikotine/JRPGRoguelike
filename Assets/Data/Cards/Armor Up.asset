@@ -19,7 +19,7 @@ MonoBehaviour:
     rid: -2
   <OtherEffects>k__BackingField:
   - <TargetMode>k__BackingField:
-      rid: 4239687494935511140
+      rid: 4239687810423193692
     <Effect>k__BackingField:
       rid: 4239687494935511141
   references:
@@ -27,11 +27,11 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 4239687494935511140
-      type: {class: HeroTM, ns: , asm: Assembly-CSharp}
-      data: 
     - rid: 4239687494935511141
       type: {class: AddStatusEffectEffect, ns: , asm: Assembly-CSharp}
       data:
         statusEffectType: 0
         stackCount: 5
+    - rid: 4239687810423193692
+      type: {class: SelfTM, ns: , asm: Assembly-CSharp}
+      data: 

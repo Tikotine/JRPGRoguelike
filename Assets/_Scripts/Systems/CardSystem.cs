@@ -136,7 +136,7 @@ public class CardSystem : Singleton<CardSystem>
         //Iterate through the list of effects and create a PerformEffectGA for each effect
         foreach (var effectWrapper in playCardGA.Card.OtherEffects)
         {
-            List<CombatantView> targets = effectWrapper.TargetMode.GetTargets();
+            List<CombatantView> targets = effectWrapper.TargetMode.GetTargets(HeroSystem.Instance.HeroView);
             PerformEffectGA performEffectGA = new(effectWrapper.Effect, targets);
             //DO NOT USE THE PERFORM METHOD BECAUSE WE ARE IN ANOTHER PERFORMER
             //If we want to perform a GameAction inside another GameAction's performer, we must always use the AddReaction method

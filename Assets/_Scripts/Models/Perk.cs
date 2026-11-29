@@ -37,7 +37,7 @@ public class Perk
 
             if (data.UseAutoTarget)     //If bool is set to true, you MUST provide a target mode in the auto target effect
             {
-                targets.AddRange(effect.TargetMode.GetTargets());
+                targets.AddRange(effect.TargetMode.GetTargets(HeroSystem.Instance.HeroView));
             }
 
             GameAction perkEffectAction = effect.Effect.GetGameAction(targets, HeroSystem.Instance.HeroView);
