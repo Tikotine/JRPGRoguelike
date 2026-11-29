@@ -35,6 +35,14 @@ public class StatusEffectSystem : MonoBehaviour
             {
                 SurgeSystem.Instance.SpawnSurgeVFX(target.transform.position);
             }
+            if (addStatusEffectGA.StatusEffectType == StatusEffectType.DEXTERITY)
+            {
+                DexteritySystem.Instance.SpawnDexterityVFX(target.transform.position);
+            }
+            if (addStatusEffectGA.StatusEffectType == StatusEffectType.REINFORCE)
+            {
+                ReinforceSystem.Instance.SpawnReinforceVFX(target.transform.position);
+            }
             yield return null; //ADD VFX FOR ADDING STATUS EFFECTS HERE
         }
     }

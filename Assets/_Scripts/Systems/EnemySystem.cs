@@ -97,6 +97,12 @@ public class EnemySystem : Singleton<EnemySystem>
         {
             enemy.RemoveStatusEffect(StatusEffectType.SURGE, surgeStacks);
         }
+
+        int reinforceStacks = enemy.GetStatusEffectStacks(StatusEffectType.REINFORCE);
+        if (reinforceStacks > 0)
+        {
+            enemy.RemoveStatusEffect(StatusEffectType.REINFORCE, reinforceStacks);
+        }
     }
 
     public void RefreshAttackTexts()

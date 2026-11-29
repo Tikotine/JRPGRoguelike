@@ -83,6 +83,11 @@ public class CombatantView : MonoBehaviour
     //Add a stack amt to a status type and update the UI
     public void AddStatusEffect(StatusEffectType type, int stackCount) 
     {
+        if (type == StatusEffectType.ARMOR)
+        {
+            stackCount = GetBlockAfterStatusEffects(stackCount);
+        }
+
         if (statusEffects.ContainsKey(type))
         {
             statusEffects[type] += stackCount;
@@ -112,6 +117,12 @@ public class CombatantView : MonoBehaviour
 
         statusEffectsUI.UpdateStatusEffectUI(type, GetStatusEffectStacks(type));
         RefreshEnemyAttackText(type);
+    }
+
+    //Dexterity and reinforce add their stack counts to block gained.
+    public int GetBlockAfterStatusEffects(int amount)
+    {
+        return amount + GetStatusEffectStacks(StatusEffectType.DEXTERITY) + GetStatusEffectStacks(StatusEffectType.REINFORCE);
     }
 
     //Strength and surge add their stack counts. Weak then cuts that damage by 25%. Vulnerable makes the target take 50% more.

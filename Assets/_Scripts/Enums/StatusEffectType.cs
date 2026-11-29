@@ -10,5 +10,7 @@ public enum StatusEffectType
     WEAK,
     VULNERABLE,
     STRENGTH,
-    SURGE
+    SURGE,
+    DEXTERITY,
+    REINFORCE
 }

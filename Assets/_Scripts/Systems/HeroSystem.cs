@@ -122,6 +122,12 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             hero.RemoveStatusEffect(StatusEffectType.SURGE, surgeStacks);
         }
+
+        int reinforceStacks = hero.GetStatusEffectStacks(StatusEffectType.REINFORCE);
+        if (reinforceStacks > 0)
+        {
+            hero.RemoveStatusEffect(StatusEffectType.REINFORCE, reinforceStacks);
+        }
     }
 
     private IEnumerator KillHeroPerformer(KillHeroGA killHeroGA)

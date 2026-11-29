@@ -4,7 +4,7 @@ using UnityEngine;
 public class StatusEffectsUI : MonoBehaviour
 {
     [SerializeField] private StatusEffectUI statusEffectUIPrefab;
-    [SerializeField] private Sprite armorSprite, burnSprite, poisonSprite, bleedSprite, weakSprite, vulnerableSprite, strengthSprite, surgeSprite;
+    [SerializeField] private Sprite armorSprite, burnSprite, poisonSprite, bleedSprite, weakSprite, vulnerableSprite, strengthSprite, surgeSprite, dexteritySprite, reinforceSprite;
     private Dictionary<StatusEffectType, StatusEffectUI> statusEffectUIs = new();
 
     //One method that handles the updated stack count for a type and will handle the display logic
@@ -50,6 +50,8 @@ public class StatusEffectsUI : MonoBehaviour
             StatusEffectType.VULNERABLE => vulnerableSprite,
             StatusEffectType.STRENGTH => strengthSprite,
             StatusEffectType.SURGE => surgeSprite,
+            StatusEffectType.DEXTERITY => dexteritySprite,
+            StatusEffectType.REINFORCE => reinforceSprite,
             _ => null,
         };
     }
