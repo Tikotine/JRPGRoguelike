@@ -99,6 +99,8 @@ public class CombatantView : MonoBehaviour
     //Add a stack amt to a status type and update the UI
     public void AddStatusEffect(StatusEffectType type, int stackCount) 
     {
+        bool gainedSwift = type == StatusEffectType.SWIFT && GetStatusEffectStacks(StatusEffectType.SWIFT) <= 0;
+
         if (type == StatusEffectType.ARMOR)
         {
             stackCount = GetBlockAfterStatusEffects(stackCount);
@@ -116,6 +118,11 @@ public class CombatantView : MonoBehaviour
 
         statusEffectsUI.UpdateStatusEffectUI(type, GetStatusEffectStacks(type));
         RefreshEnemyAttackText(type);
+
+        if (gainedSwift && ActionBarSystem.Instance != null)
+        {
+            ActionBarSystem.Instance.OnSwiftGained(this);
+        }
     }
 
     //Remove a stack amount if we have the status effect type, and remove the type if there are no more stacks

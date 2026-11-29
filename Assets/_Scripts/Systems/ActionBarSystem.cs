@@ -73,6 +73,33 @@ public class ActionBarSystem : Singleton<ActionBarSystem>
         ActionSystem.Instance.Perform(heroTurnEndGA, CompleteActiveTurn);
     }
 
+    //Swift shortens the wait still left before this character acts. Their current turn is left alone.
+    public void OnSwiftGained(CombatantView combatant)
+    {
+        ActionBarUnit unit = FindUnit(combatant);
+        if (unit == null)
+        {
+            return;
+        }
+
+        if (unit != activeUnit)
+        {
+            float rawActionValue = unit.View.BaseActionValue;
+            float swiftActionValue = unit.BaseActionValue;
+            if (rawActionValue > 0f)
+            {
+                unit.ActionValue *= swiftActionValue / rawActionValue;
+            }
+        }
+
+        RebuildActionBars();
+    }
+
+    public void RefreshAfterSwiftEnded()
+    {
+        RebuildActionBars();
+    }
+
     //The unit with the lowest action value is the one whose turn it is.
     private void BeginActiveTurn()
     {
@@ -359,6 +386,19 @@ public class ActionBarSystem : Singleton<ActionBarSystem>
         return lowestUnit;
     }
 
+    private ActionBarUnit FindUnit(CombatantView combatant)
+    {
+        foreach (ActionBarUnit unit in units)
+        {
+            if (unit.View == combatant)
+            {
+                return unit;
+            }
+        }
+
+        return null;
+    }
+
     private bool IsUnitAlive(ActionBarUnit unit)
     {
         return unit.View != null && unit.View.CurrentHealth > 0;
@@ -423,7 +463,9 @@ public class ActionBarSystem : Singleton<ActionBarSystem>
     {
         public CombatantView View { get; }
         public float ActionValue { get; set; }
-        public float BaseActionValue => View.BaseActionValue;
+        public float BaseActionValue => SwiftSystem.Instance != null
+            ? SwiftSystem.Instance.GetTurnActionValue(View.BaseActionValue, View)
+            : View.BaseActionValue;
         public bool IsHero => View is HeroView;
         public HeroView Hero => View as HeroView;
         public EnemyView Enemy => View as EnemyView;

@@ -15,5 +15,6 @@ public enum StatusEffectType
     REINFORCE,
     REGENERATION,
     PLATING,
-    THORNS
+    THORNS,
+    SWIFT
 }

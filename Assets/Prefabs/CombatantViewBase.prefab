@@ -99,6 +99,7 @@ MonoBehaviour:
   regenerationSprite: {fileID: 0}
   platingSprite: {fileID: 0}
   thornsSprite: {fileID: 0}
+  swiftSprite: {fileID: 0}
 --- !u!222 &6686522389388968661
 CanvasRenderer:
   m_ObjectHideFlags: 0

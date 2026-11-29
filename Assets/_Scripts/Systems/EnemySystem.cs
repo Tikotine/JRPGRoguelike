@@ -123,6 +123,16 @@ public class EnemySystem : Singleton<EnemySystem>
         {
             enemy.RemoveStatusEffect(StatusEffectType.THORNS, thornsStacks);
         }
+
+        int swiftStacks = enemy.GetStatusEffectStacks(StatusEffectType.SWIFT);
+        if (swiftStacks > 0)
+        {
+            enemy.RemoveStatusEffect(StatusEffectType.SWIFT, 1);
+            if (enemy.GetStatusEffectStacks(StatusEffectType.SWIFT) <= 0)
+            {
+                ActionBarSystem.Instance.RefreshAfterSwiftEnded();
+            }
+        }
     }
 
     public void RefreshAttackTexts()

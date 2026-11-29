@@ -55,6 +55,10 @@ public class StatusEffectSystem : MonoBehaviour
             {
                 ThornsSystem.Instance.SpawnThornsVFX(target.transform.position);
             }
+            if (addStatusEffectGA.StatusEffectType == StatusEffectType.SWIFT)
+            {
+                SwiftSystem.Instance.SpawnSwiftVFX(target.transform.position);
+            }
             yield return null; //ADD VFX FOR ADDING STATUS EFFECTS HERE
         }
     }

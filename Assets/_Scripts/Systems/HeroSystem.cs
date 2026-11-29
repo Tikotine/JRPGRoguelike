@@ -148,6 +148,16 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             hero.RemoveStatusEffect(StatusEffectType.THORNS, thornsStacks);
         }
+
+        int swiftStacks = hero.GetStatusEffectStacks(StatusEffectType.SWIFT);
+        if (swiftStacks > 0)
+        {
+            hero.RemoveStatusEffect(StatusEffectType.SWIFT, 1);
+            if (hero.GetStatusEffectStacks(StatusEffectType.SWIFT) <= 0)
+            {
+                ActionBarSystem.Instance.RefreshAfterSwiftEnded();
+            }
+        }
     }
 
     private IEnumerator KillHeroPerformer(KillHeroGA killHeroGA)
