@@ -114,6 +114,12 @@ public class CombatantView : MonoBehaviour
         RefreshEnemyAttackText(type);
     }
 
+    //Strength adds its stack count to the damage this character deals with attacks.
+    public int GetDamageAfterStrength(int amount)
+    {
+        return amount + GetStatusEffectStacks(StatusEffectType.STRENGTH);
+    }
+
     //Weak cuts the damage this character deals by 25%. Stacks only say the effect is active.
     public int GetDamageAfterWeak(int amount)
     {
@@ -138,7 +144,7 @@ public class CombatantView : MonoBehaviour
 
     private void RefreshEnemyAttackText(StatusEffectType type)
     {
-        if (type == StatusEffectType.WEAK && this is EnemyView enemyView)
+        if ((type == StatusEffectType.WEAK || type == StatusEffectType.STRENGTH) && this is EnemyView enemyView)
         {
             enemyView.UpdateAttackText();
         }

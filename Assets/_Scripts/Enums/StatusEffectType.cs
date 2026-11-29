@@ -8,5 +8,6 @@ public enum StatusEffectType
     POISON,
     BLEED,
     WEAK,
-    VULNERABLE
+    VULNERABLE,
+    STRENGTH
 }

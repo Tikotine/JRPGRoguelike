@@ -16,7 +16,12 @@ public class DamageSystem : MonoBehaviour
     private IEnumerator DealDamagePerformer(DealDamageGA dealDamageGA)
     {
         //Loop through each target and deal damage
-        int damage = dealDamageGA.Caster != null ? dealDamageGA.Caster.GetDamageAfterWeak(dealDamageGA.Amount) : dealDamageGA.Amount;
+        int damage = dealDamageGA.Amount;
+        if (dealDamageGA.Caster != null)
+        {
+            damage = dealDamageGA.Caster.GetDamageAfterStrength(damage);
+            damage = dealDamageGA.Caster.GetDamageAfterWeak(damage);
+        }
         foreach (var target in dealDamageGA.Targets)
         {
             target.Damage(target.GetDamageAfterVulnerable(damage));
