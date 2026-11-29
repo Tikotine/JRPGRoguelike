@@ -31,6 +31,10 @@ public class StatusEffectSystem : MonoBehaviour
             {
                 StrengthSystem.Instance.SpawnStrengthVFX(target.transform.position);
             }
+            if (addStatusEffectGA.StatusEffectType == StatusEffectType.SURGE)
+            {
+                SurgeSystem.Instance.SpawnSurgeVFX(target.transform.position);
+            }
             yield return null; //ADD VFX FOR ADDING STATUS EFFECTS HERE
         }
     }

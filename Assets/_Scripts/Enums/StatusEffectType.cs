@@ -9,5 +9,6 @@ public enum StatusEffectType
     BLEED,
     WEAK,
     VULNERABLE,
-    STRENGTH
+    STRENGTH,
+    SURGE
 }

@@ -93,6 +93,7 @@ MonoBehaviour:
   weakSprite: {fileID: 0}
   vulnerableSprite: {fileID: 0}
   strengthSprite: {fileID: 0}
+  surgeSprite: {fileID: 0}
 --- !u!222 &6686522389388968661
 CanvasRenderer:
   m_ObjectHideFlags: 0

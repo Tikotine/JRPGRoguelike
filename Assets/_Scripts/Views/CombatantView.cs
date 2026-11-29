@@ -114,37 +114,33 @@ public class CombatantView : MonoBehaviour
         RefreshEnemyAttackText(type);
     }
 
-    //Strength adds its stack count to the damage this character deals with attacks.
-    public int GetDamageAfterStrength(int amount)
+    //Strength and surge add their stack counts. Weak then cuts that damage by 25%. Vulnerable makes the target take 50% more.
+    public static int GetDamageAfterStatusEffects(int amount, CombatantView caster, CombatantView target)
     {
-        return amount + GetStatusEffectStacks(StatusEffectType.STRENGTH);
-    }
+        int damage = amount;
 
-    //Weak cuts the damage this character deals by 25%. Stacks only say the effect is active.
-    public int GetDamageAfterWeak(int amount)
-    {
-        if (GetStatusEffectStacks(StatusEffectType.WEAK) <= 0)
+        if (caster != null)
         {
-            return amount;
+            damage += caster.GetStatusEffectStacks(StatusEffectType.STRENGTH);
+            damage += caster.GetStatusEffectStacks(StatusEffectType.SURGE);
+
+            if (caster.GetStatusEffectStacks(StatusEffectType.WEAK) > 0)
+            {
+                damage = (int)System.Math.Round(damage * 0.75f, System.MidpointRounding.AwayFromZero);
+            }
         }
 
-        return (int)System.Math.Round(amount * 0.75f, System.MidpointRounding.AwayFromZero);
-    }
-
-    //Vulnerable makes this character take 50% more damage from attacks. Stacks only say the effect is active.
-    public int GetDamageAfterVulnerable(int amount)
-    {
-        if (GetStatusEffectStacks(StatusEffectType.VULNERABLE) <= 0)
+        if (target != null && target.GetStatusEffectStacks(StatusEffectType.VULNERABLE) > 0)
         {
-            return amount;
+            damage = (int)System.Math.Round(damage * 1.5f, System.MidpointRounding.AwayFromZero);
         }
 
-        return (int)System.Math.Round(amount * 1.5f, System.MidpointRounding.AwayFromZero);
+        return damage;
     }
 
     private void RefreshEnemyAttackText(StatusEffectType type)
     {
-        if ((type == StatusEffectType.WEAK || type == StatusEffectType.STRENGTH) && this is EnemyView enemyView)
+        if ((type == StatusEffectType.WEAK || type == StatusEffectType.STRENGTH || type == StatusEffectType.SURGE) && this is EnemyView enemyView)
         {
             enemyView.UpdateAttackText();
         }

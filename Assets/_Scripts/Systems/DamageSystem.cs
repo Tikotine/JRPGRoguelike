@@ -16,15 +16,10 @@ public class DamageSystem : MonoBehaviour
     private IEnumerator DealDamagePerformer(DealDamageGA dealDamageGA)
     {
         //Loop through each target and deal damage
-        int damage = dealDamageGA.Amount;
-        if (dealDamageGA.Caster != null)
-        {
-            damage = dealDamageGA.Caster.GetDamageAfterStrength(damage);
-            damage = dealDamageGA.Caster.GetDamageAfterWeak(damage);
-        }
         foreach (var target in dealDamageGA.Targets)
         {
-            target.Damage(target.GetDamageAfterVulnerable(damage));
+            int damage = CombatantView.GetDamageAfterStatusEffects(dealDamageGA.Amount, dealDamageGA.Caster, target);
+            target.Damage(damage);
 
             Instantiate(damageVFX, target.transform.position, Quaternion.identity); //HIT MARKERS
             yield return new WaitForSeconds(0.15f); //WAIT AFTER THE ATTACK. CHANGE LATER
