@@ -3,7 +3,8 @@ using UnityEngine;
 public class ManualTargetSystem : Singleton<ManualTargetSystem>
 {
     [SerializeField] private ArrowView arrowView;
-    [SerializeField] private LayerMask targetLayerMask;
+    [SerializeField] private LayerMask enemyLayerMask;
+    [SerializeField] private LayerMask heroLayerMask;
 
     //Activate and set positon of arrow
     public void StartTargeting(Vector3 startPosition)
@@ -13,7 +14,7 @@ public class ManualTargetSystem : Singleton<ManualTargetSystem>
         arrowView.SetupArrow(startPosition);
     }
 
-    public EnemyView EndTargeting()
+    public CombatantView EndTargeting(ManualTargetSide manualTargetSide)
     {
         Debug.Log("Manual Target End");
         arrowView.gameObject.SetActive(false);
@@ -25,14 +26,21 @@ public class ManualTargetSystem : Singleton<ManualTargetSystem>
         }
 
         //The cursor is the aim point. A world-forward ray from the drag plane misses once the camera is tilted, so release only landed on the enemy closest to that plane.
+        //The effect's side picks the layer, so a hero card looks through enemies and an enemy card looks through heroes.
+        LayerMask mask = manualTargetSide == ManualTargetSide.HERO ? heroLayerMask : enemyLayerMask;
         Ray ray = mainCamera.ScreenPointToRay(PlayerInput.Instance.GetPointerScreenPosition());
-        if (Physics.Raycast(ray, out RaycastHit hit, 100f, targetLayerMask)
+        if (Physics.Raycast(ray, out RaycastHit hit, 100f, mask)
             && hit.collider != null)
         {
-            EnemyView enemyView = hit.collider.GetComponentInParent<EnemyView>();
-            if (enemyView != null)
+            CombatantView combatantView = hit.collider.GetComponentInParent<CombatantView>();
+            if (manualTargetSide == ManualTargetSide.HERO && combatantView is HeroView)
             {
-                return enemyView;
+                return combatantView;
+            }
+
+            if (manualTargetSide == ManualTargetSide.ENEMY && combatantView is EnemyView)
+            {
+                return combatantView;
             }
         }
 

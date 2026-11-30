@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5606797544251050223}
   - component: {fileID: 526037490053559082}
-  m_Layer: 0
+  - component: {fileID: 526037490053559083}
+  m_Layer: 8
   m_Name: HeroView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48,6 +49,27 @@ MonoBehaviour:
   healthText: {fileID: 2721289473028702779}
   spriteRenderer: {fileID: 7726180226279018831}
   statusEffectsUI: {fileID: 9168803643909383849}
+--- !u!65 &526037490053559083
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4144939362774939491}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 2, z: 0.01}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &8668698881841917646
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -6,7 +6,7 @@ using UnityEngine;
 public class CombatantView : MonoBehaviour
 {
     [SerializeField] private TMP_Text healthText;
-    [SerializeField] protected SpriteRenderer spriteRenderer;
+    [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private StatusEffectsUI statusEffectsUI;
     public int MaxHealth { get; private set; }
     public int CurrentHealth { get; private set; }
@@ -28,6 +28,26 @@ public class CombatantView : MonoBehaviour
         ActionBarImage = actionBarImage;
         spriteRenderer.sprite = image;
         UpdateHealthText();
+        MatchTargetColliderToSprite();
+    }
+
+    //The prefab box is a small square on the pivot. These sprites are drawn away from that center, so size the box to the sprite's bounds.
+    private void MatchTargetColliderToSprite()
+    {
+        if (!TryGetComponent(out BoxCollider boxCollider))
+        {
+            return;
+        }
+
+        Sprite sprite = spriteRenderer != null ? spriteRenderer.sprite : null;
+        if (sprite == null)
+        {
+            return;
+        }
+
+        boxCollider.enabled = true;
+        boxCollider.center = sprite.bounds.center;
+        boxCollider.size = new Vector3(sprite.bounds.size.x, sprite.bounds.size.y, 0.05f);
     }
 
     private void UpdateHealthText()

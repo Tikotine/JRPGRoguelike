@@ -144,7 +144,7 @@ public class CardView : MonoBehaviour
 
         if (Card.ManualTargetEffect != null)
         {
-            EnemyView target = ManualTargetSystem.Instance.EndTargeting();
+            CombatantView target = ManualTargetSystem.Instance.EndTargeting(Card.ManualTargetEffect.ManualTargetSide);
             if (target != null && ManaSystem.Instance.HasEnoughMana(Card.Mana))
             {
                 Debug.Log("Play Manual Effect");

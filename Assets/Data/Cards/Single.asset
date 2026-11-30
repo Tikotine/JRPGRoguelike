@@ -24,4 +24,5 @@ MonoBehaviour:
     - rid: 4239687206001180769
       type: {class: DealDamageEffect, ns: , asm: Assembly-CSharp}
       data:
+        manualTargetSide: 0
         damageAmount: 5

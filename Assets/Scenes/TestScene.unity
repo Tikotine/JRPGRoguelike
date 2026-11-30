@@ -3025,9 +3025,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManualTargetSystem
   arrowView: {fileID: 601628686}
-  targetLayerMask:
+  enemyLayerMask:
     serializedVersion: 2
     m_Bits: 128
+  heroLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1 &1615745130
 GameObject:
   m_ObjectHideFlags: 0
