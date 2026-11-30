@@ -13,17 +13,27 @@ public class ManualTargetSystem : Singleton<ManualTargetSystem>
         arrowView.SetupArrow(startPosition);
     }
 
-    public EnemyView EndTargeting(Vector3 endPosition)
+    public EnemyView EndTargeting()
     {
         Debug.Log("Manual Target End");
         arrowView.gameObject.SetActive(false);
 
-        if (Physics.Raycast(endPosition, Vector3.forward, out RaycastHit hit, 10f, targetLayerMask)
-            && hit.collider != null
-            && hit.transform.TryGetComponent(out EnemyView enemyView))
+        Camera mainCamera = Camera.main;
+        if (mainCamera == null || PlayerInput.Instance == null)
         {
-            //Debug.Log(hit.point);
-            return enemyView;
+            return null;
+        }
+
+        //The cursor is the aim point. A world-forward ray from the drag plane misses once the camera is tilted, so release only landed on the enemy closest to that plane.
+        Ray ray = mainCamera.ScreenPointToRay(PlayerInput.Instance.GetPointerScreenPosition());
+        if (Physics.Raycast(ray, out RaycastHit hit, 100f, targetLayerMask)
+            && hit.collider != null)
+        {
+            EnemyView enemyView = hit.collider.GetComponentInParent<EnemyView>();
+            if (enemyView != null)
+            {
+                return enemyView;
+            }
         }
 
         return null;

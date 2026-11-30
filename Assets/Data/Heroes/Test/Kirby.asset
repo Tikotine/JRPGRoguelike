@@ -18,11 +18,8 @@ MonoBehaviour:
   <MaxHealth>k__BackingField: 44
   <Speed>k__BackingField: 110
   <Deck>k__BackingField:
-  - {fileID: 11400000, guid: cac6f77eb128dd84ca8f4447490dd7a8, type: 2}
-  - {fileID: 11400000, guid: cac6f77eb128dd84ca8f4447490dd7a8, type: 2}
-  - {fileID: 11400000, guid: ef1d99d00a9e0734aa256bf39501759f, type: 2}
-  - {fileID: 11400000, guid: ef1d99d00a9e0734aa256bf39501759f, type: 2}
-  - {fileID: 11400000, guid: ef1d99d00a9e0734aa256bf39501759f, type: 2}
-  - {fileID: 11400000, guid: c3d90077fb80dd442a88a88e9be72a09, type: 2}
-  - {fileID: 11400000, guid: c3d90077fb80dd442a88a88e9be72a09, type: 2}
-  - {fileID: 11400000, guid: c3d90077fb80dd442a88a88e9be72a09, type: 2}
+  - {fileID: 11400000, guid: 963a18869d9d30e4ea699d543016b3af, type: 2}
+  - {fileID: 11400000, guid: 963a18869d9d30e4ea699d543016b3af, type: 2}
+  - {fileID: 11400000, guid: 963a18869d9d30e4ea699d543016b3af, type: 2}
+  - {fileID: 11400000, guid: 963a18869d9d30e4ea699d543016b3af, type: 2}
+  - {fileID: 11400000, guid: 963a18869d9d30e4ea699d543016b3af, type: 2}

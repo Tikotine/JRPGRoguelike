@@ -6,7 +6,7 @@ using UnityEngine;
 public class CombatantView : MonoBehaviour
 {
     [SerializeField] private TMP_Text healthText;
-    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] protected SpriteRenderer spriteRenderer;
     [SerializeField] private StatusEffectsUI statusEffectsUI;
     public int MaxHealth { get; private set; }
     public int CurrentHealth { get; private set; }

@@ -74,7 +74,7 @@ public class CardView : MonoBehaviour
 
         wrapperGO.SetActive(false);
         Vector3 pos = new(transform.position.x, transform.position.y, -0.5f);   //Adjust where the hover will appear here
-        CardViewHoverSystem.Instance.Show(Card, pos);
+        CardViewHoverSystem.Instance.Show(Card, pos, this);
     }
     private void OnPointerExit() 
     {
@@ -83,7 +83,7 @@ public class CardView : MonoBehaviour
             return;
         }
 
-        CardViewHoverSystem.Instance.Hide();
+        CardViewHoverSystem.Instance.Hide(this);
         wrapperGO.SetActive(true);
     }
 
@@ -144,7 +144,7 @@ public class CardView : MonoBehaviour
 
         if (Card.ManualTargetEffect != null)
         {
-            EnemyView target = ManualTargetSystem.Instance.EndTargeting(MouseUtil.GetMousePositionInWorldSpace());
+            EnemyView target = ManualTargetSystem.Instance.EndTargeting();
             if (target != null && ManaSystem.Instance.HasEnoughMana(Card.Mana))
             {
                 Debug.Log("Play Manual Effect");
