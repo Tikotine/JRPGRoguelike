@@ -1682,7 +1682,8 @@ MonoBehaviour:
   heroDatas:
   - {fileID: 11400000, guid: 8934220f0d3020544970b210853ef304, type: 2}
   - {fileID: 11400000, guid: 65949d431775b4c46a22c6f8d6be8513, type: 2}
-  perkData: {fileID: 11400000, guid: b3e9ed467a303f94294e75ef004c93e4, type: 2}
+  perkDatas:
+  - {fileID: 11400000, guid: b3e9ed467a303f94294e75ef004c93e4, type: 2}
   enemyDatas:
   - {fileID: 11400000, guid: 7b5dabdc8347d614bb94a04361b7a29d, type: 2}
   - {fileID: 11400000, guid: 53eaee6d58b735a42a84fea0f7f7f1f1, type: 2}

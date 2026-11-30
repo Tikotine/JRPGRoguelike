@@ -4,7 +4,7 @@ using UnityEngine;
 public class MatchSetupSystem : Singleton<MatchSetupSystem>
 {
     [SerializeField] private List<HeroData> heroDatas; //Heroes fighting this match
-    [SerializeField] private PerkData perkData;
+    [SerializeField] private List<PerkData> perkDatas; //Perks active this match. Can be empty.
     [SerializeField] private List<EnemyData> enemyDatas;
 
     public IReadOnlyList<HeroData> HeroDatas => heroDatas;
@@ -18,7 +18,18 @@ public class MatchSetupSystem : Singleton<MatchSetupSystem>
         {
             CardSystem.Instance.SetupHero(hero);
         }
-        PerkSystem.Instance.AddPerk(new Perk(perkData));
+        if (perkDatas != null)
+        {
+            foreach (PerkData perkData in perkDatas)
+            {
+                if (perkData == null)
+                {
+                    continue;
+                }
+
+                PerkSystem.Instance.AddPerk(new Perk(perkData));
+            }
+        }
         MatchStateSystem.Instance.Setup();
         ActionBarSystem.Instance.BeginBattle();
     }
