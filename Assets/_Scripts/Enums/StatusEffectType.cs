@@ -4,17 +4,16 @@ public enum StatusEffectType
 {
     //This class represents the type of the status effect
     ARMOR,
-    BURN,
-    POISON,
     BLEED,
-    WEAK,
-    VULNERABLE,
+    DEXTERITY,
+    PLATING,
+    POISON,
+    REGENERATION,
+    REINFORCE,
     STRENGTH,
     SURGE,
-    DEXTERITY,
-    REINFORCE,
-    REGENERATION,
-    PLATING,
+    SWIFT,
     THORNS,
-    SWIFT
+    VULNERABLE,
+    WEAK
 }

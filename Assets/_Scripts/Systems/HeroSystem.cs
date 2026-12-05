@@ -132,15 +132,15 @@ public class HeroSystem : Singleton<HeroSystem>
         int regenerationStacks = hero.GetStatusEffectStacks(StatusEffectType.REGENERATION);
         if (regenerationStacks > 0)
         {
-            hero.Heal(regenerationStacks);
-            hero.RemoveStatusEffect(StatusEffectType.REGENERATION, 1);
+            ApplyRegenerationGA applyRegenerationGA = new(regenerationStacks, hero);
+            ActionSystem.Instance.AddReaction(applyRegenerationGA);
         }
 
         int platingStacks = hero.GetStatusEffectStacks(StatusEffectType.PLATING);
         if (platingStacks > 0)
         {
-            hero.AddStatusEffect(StatusEffectType.ARMOR, platingStacks);
-            hero.RemoveStatusEffect(StatusEffectType.PLATING, 1);
+            ApplyPlatingGA applyPlatingGA = new(platingStacks, hero);
+            ActionSystem.Instance.AddReaction(applyPlatingGA);
         }
 
         int thornsStacks = hero.GetStatusEffectStacks(StatusEffectType.THORNS);

@@ -1687,8 +1687,6 @@ MonoBehaviour:
   enemyDatas:
   - {fileID: 11400000, guid: 7b5dabdc8347d614bb94a04361b7a29d, type: 2}
   - {fileID: 11400000, guid: 53eaee6d58b735a42a84fea0f7f7f1f1, type: 2}
-  - {fileID: 11400000, guid: 7b5dabdc8347d614bb94a04361b7a29d, type: 2}
-  - {fileID: 11400000, guid: 53eaee6d58b735a42a84fea0f7f7f1f1, type: 2}
 --- !u!1 &905776180
 GameObject:
   m_ObjectHideFlags: 0
@@ -3299,7 +3297,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c1bb1a1219605b498f083e55673749a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BurnSystem
+  m_EditorClassIdentifier: Assembly-CSharp::PoisonSystem
   poisonVFX: {fileID: 9037827232706190844, guid: bdfaddf1a19c814449aed9fce76d94af, type: 3}
 --- !u!1 &1836205365
 GameObject:

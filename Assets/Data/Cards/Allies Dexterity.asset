@@ -30,7 +30,7 @@ MonoBehaviour:
     - rid: 4239687567386869852
       type: {class: AddStatusEffectEffect, ns: , asm: Assembly-CSharp}
       data:
-        statusEffectType: 8
+        statusEffectType: 2
         stackCount: 5
     - rid: 4239687810423193694
       type: {class: AllAlliesTM, ns: , asm: Assembly-CSharp}

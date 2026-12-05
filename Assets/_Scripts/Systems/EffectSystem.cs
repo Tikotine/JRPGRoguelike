@@ -17,7 +17,9 @@ public class EffectSystem : MonoBehaviour
     private IEnumerator PerformEffectPerformer(PerformEffectGA performEffectGA)
     { 
         //Create a GameAction from the effects with the GetGameAction method
-        GameAction effectAction = performEffectGA.Effect.GetGameAction(performEffectGA.Targets, HeroSystem.Instance.HeroView);
+        //Caster is whoever played the effect, so an enemy move is not credited to the hero.
+        CombatantView caster = performEffectGA.Caster != null ? performEffectGA.Caster : HeroSystem.Instance.HeroView;
+        GameAction effectAction = performEffectGA.Effect.GetGameAction(performEffectGA.Targets, caster);
         ActionSystem.Instance.AddReaction(effectAction);
         yield return null;
     }

@@ -129,7 +129,7 @@ public class CardSystem : Singleton<CardSystem>
         if (playCardGA.Card.ManualTargetEffect != null)
         {
             //Pass the effect and target
-            PerformEffectGA performEffectGA = new(playCardGA.Card.ManualTargetEffect, new() { playCardGA.ManualTarget });
+            PerformEffectGA performEffectGA = new(playCardGA.Card.ManualTargetEffect, new() { playCardGA.ManualTarget }, HeroSystem.Instance.HeroView);
             ActionSystem.Instance.AddReaction(performEffectGA);
         }
 
@@ -137,7 +137,7 @@ public class CardSystem : Singleton<CardSystem>
         foreach (var effectWrapper in playCardGA.Card.OtherEffects)
         {
             List<CombatantView> targets = effectWrapper.TargetMode.GetTargets(HeroSystem.Instance.HeroView);
-            PerformEffectGA performEffectGA = new(effectWrapper.Effect, targets);
+            PerformEffectGA performEffectGA = new(effectWrapper.Effect, targets, HeroSystem.Instance.HeroView);
             //DO NOT USE THE PERFORM METHOD BECAUSE WE ARE IN ANOTHER PERFORMER
             //If we want to perform a GameAction inside another GameAction's performer, we must always use the AddReaction method
             ActionSystem.Instance.AddReaction(performEffectGA);

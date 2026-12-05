@@ -33,5 +33,5 @@ MonoBehaviour:
     - rid: 4239687567386869852
       type: {class: AddStatusEffectEffect, ns: , asm: Assembly-CSharp}
       data:
-        statusEffectType: 4
+        statusEffectType: 12
         stackCount: 3

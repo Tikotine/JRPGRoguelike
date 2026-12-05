@@ -1,4 +1,3 @@
-using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,6 +5,7 @@ using UnityEngine;
 public class EnemySystem : Singleton<EnemySystem>
 {
     [SerializeField] private EnemyBoardView enemyBoardView;
+    [SerializeField] private float moveEffectDelay = 1f;
     public List<EnemyView> Enemies => enemyBoardView.EnemyViews;
 
     private void OnEnable()
@@ -14,6 +14,7 @@ public class EnemySystem : Singleton<EnemySystem>
         ActionSystem.AttachPerformer<EnemyActGA>(EnemyActPerformer);
         ActionSystem.AttachPerformer<AttackHeroGA>(AttackHeroPerformer);
         ActionSystem.AttachPerformer<KillEnemyGA>(KillEnemyPerformer);
+        ActionSystem.AttachPerformer<WaitGA>(WaitPerformer);
     }
 
     private void OnDisable()
@@ -22,6 +23,7 @@ public class EnemySystem : Singleton<EnemySystem>
         ActionSystem.DetachPerformer<EnemyActGA>();
         ActionSystem.DetachPerformer<AttackHeroGA>();
         ActionSystem.DetachPerformer<KillEnemyGA>();
+        ActionSystem.DetachPerformer<WaitGA>();
     }
 
     public void Setup(List<EnemyData> enemyDatas)
@@ -38,30 +40,79 @@ public class EnemySystem : Singleton<EnemySystem>
         foreach (var enemy in enemyBoardView.EnemyViews)    //Create a GA for each enemy we have
         {
             CheckStartOfTurnStatusEffects(enemy);
-
-            HeroView target = GetRandomLivingHero();
-            if (target != null)
-            {
-                AttackHeroGA attackHeroGA = new(enemy, target);
-                ActionSystem.Instance.AddReaction(attackHeroGA);
-            }
+            QueueCurrentMove(enemy);
         }
         yield return null;
     }
 
-    //The action bar asks one enemy to act. Poison ticks first, then they attack.
+    //The action bar asks one enemy to act. Poison ticks first, then they play their current move.
     private IEnumerator EnemyActPerformer(EnemyActGA enemyActGA)
     {
         EnemyView enemy = enemyActGA.Enemy;
         CheckStartOfTurnStatusEffects(enemy);
+        QueueCurrentMove(enemy);
+        yield return null;
+    }
 
+    //Play this view's current move from the shared EnemyData list, then step only this view forward.
+    //An enemy with no moves still hits a random living hero.
+    private void QueueCurrentMove(EnemyView enemy)
+    {
+        if (enemy == null)
+        {
+            return;
+        }
+
+        if (!enemy.HasMoves)
+        {
+            QueueBasicAttack(enemy);
+            return;
+        }
+
+        EnemyMove move = enemy.CurrentMove;
+        enemy.AdvanceMove();
+
+        if (move == null || move.Effects == null)
+        {
+            return;
+        }
+
+        bool queuedEffect = false;
+        foreach (AutoTargetEffect effectWrapper in move.Effects)
+        {
+            if (effectWrapper == null || effectWrapper.Effect == null || effectWrapper.TargetMode == null)
+            {
+                continue;
+            }
+
+            if (queuedEffect)
+            {
+                WaitGA waitGA = new(moveEffectDelay);
+                ActionSystem.Instance.AddReaction(waitGA);
+            }
+
+            List<CombatantView> targets = effectWrapper.TargetMode.GetTargets(enemy);
+            PerformEffectGA performEffectGA = new(effectWrapper.Effect, targets, enemy);
+            //DO NOT USE THE PERFORM METHOD BECAUSE WE ARE IN ANOTHER PERFORMER
+            //If we want to perform a GameAction inside another GameAction's performer, we must always use the AddReaction method
+            ActionSystem.Instance.AddReaction(performEffectGA);
+            queuedEffect = true;
+        }
+    }
+
+    private IEnumerator WaitPerformer(WaitGA waitGA)
+    {
+        yield return new WaitForSeconds(waitGA.Duration);
+    }
+
+    private void QueueBasicAttack(EnemyView enemy)
+    {
         HeroView target = GetRandomLivingHero();
         if (target != null)
         {
             AttackHeroGA attackHeroGA = new(enemy, target);
             ActionSystem.Instance.AddReaction(attackHeroGA);
         }
-        yield return null;
     }
 
     //Status effects that resolve when this enemy's turn starts.
@@ -107,15 +158,15 @@ public class EnemySystem : Singleton<EnemySystem>
         int regenerationStacks = enemy.GetStatusEffectStacks(StatusEffectType.REGENERATION);
         if (regenerationStacks > 0)
         {
-            enemy.Heal(regenerationStacks);
-            enemy.RemoveStatusEffect(StatusEffectType.REGENERATION, 1);
+            ApplyRegenerationGA applyRegenerationGA = new(regenerationStacks, enemy);
+            ActionSystem.Instance.AddReaction(applyRegenerationGA);
         }
 
         int platingStacks = enemy.GetStatusEffectStacks(StatusEffectType.PLATING);
         if (platingStacks > 0)
         {
-            enemy.AddStatusEffect(StatusEffectType.ARMOR, platingStacks);
-            enemy.RemoveStatusEffect(StatusEffectType.PLATING, 1);
+            ApplyPlatingGA applyPlatingGA = new(platingStacks, enemy);
+            ActionSystem.Instance.AddReaction(applyPlatingGA);
         }
 
         int thornsStacks = enemy.GetStatusEffectStacks(StatusEffectType.THORNS);
@@ -150,17 +201,14 @@ public class EnemySystem : Singleton<EnemySystem>
     {
         EnemyView attacker = attackHeroGA.Attacker;
 
-        //Animate the attack
-        Tween tween = attacker.transform.DOMoveX(attacker.transform.position.x - 1f, 0.15f);    //Move forward
-        yield return tween.WaitForCompletion(); //Wait
-        attacker.transform.DOMoveX(attacker.transform.position.x + 1f, 0.25f); //Move back
-
-        //Do Damage
+        //Do Damage. The lunge plays inside DealDamageGA so a scripted hit uses the same swing.
         if (attackHeroGA.Target != null && attackHeroGA.Target.CurrentHealth > 0)
         {
             DealDamageGA dealDamageGA = new(attacker.AttackPower, new() { attackHeroGA.Target }, attackHeroGA.Caster);
             ActionSystem.Instance.AddReaction(dealDamageGA);
         }
+
+        yield return null;
     }
 
     //Pick one hero who is still alive. Returns null when the party is already defeated.

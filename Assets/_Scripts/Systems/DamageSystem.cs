@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
@@ -15,6 +16,14 @@ public class DamageSystem : MonoBehaviour
     }
     private IEnumerator DealDamagePerformer(DealDamageGA dealDamageGA)
     {
+        if (dealDamageGA.Caster is EnemyView attacker)
+        {
+            //Animate the attack
+            Tween tween = attacker.transform.DOMoveX(attacker.transform.position.x - 1f, 0.15f);    //Move forward
+            yield return tween.WaitForCompletion(); //Wait
+            attacker.transform.DOMoveX(attacker.transform.position.x + 1f, 0.25f); //Move back
+        }
+
         //Loop through each target and deal damage
         foreach (var target in dealDamageGA.Targets)
         {
@@ -23,11 +32,11 @@ public class DamageSystem : MonoBehaviour
 
             //Thorns deflects its stack count back to the attacker. This is not a new attack, so it does not deflect again.
             int thornsStacks = target.GetStatusEffectStacks(StatusEffectType.THORNS);
-            CombatantView attacker = dealDamageGA.Caster;
+            CombatantView opponent = dealDamageGA.Caster;
             bool thornsDamagedAttacker = false;
-            if (thornsStacks > 0 && attacker != null && attacker != target && attacker.CurrentHealth > 0)
+            if (thornsStacks > 0 && opponent != null && opponent != target && opponent.CurrentHealth > 0)
             {
-                attacker.Damage(thornsStacks);
+                opponent.Damage(thornsStacks);
                 thornsDamagedAttacker = true;
             }
 
@@ -52,14 +61,14 @@ public class DamageSystem : MonoBehaviour
                 }
             }
 
-            if (thornsDamagedAttacker && attacker.CurrentHealth <= 0)
+            if (thornsDamagedAttacker && opponent.CurrentHealth <= 0)
             {
-                if (attacker is EnemyView thornsEnemy)
+                if (opponent is EnemyView thornsEnemy)
                 {
                     KillEnemyGA killEnemyGA = new(thornsEnemy);
                     ActionSystem.Instance.AddReaction(killEnemyGA);
                 }
-                else if (attacker is HeroView thornsHero)
+                else if (opponent is HeroView thornsHero)
                 {
                     KillHeroGA killHeroGA = new(thornsHero);
                     ActionSystem.Instance.AddReaction(killHeroGA);

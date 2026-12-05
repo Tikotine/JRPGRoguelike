@@ -87,7 +87,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectsUI
   statusEffectUIPrefab: {fileID: 7934513205850267792, guid: aba5a02e4d8869c488858dbfc31429c8, type: 3}
   armorSprite: {fileID: 21300000, guid: 94a7475c112e9844481a2667192915b1, type: 3}
-  burnSprite: {fileID: 21300000, guid: 564def817dc439f4591d68a2a4782923, type: 3}
   poisonSprite: {fileID: 21300000, guid: c285225a13180dc44a06be6e84c71f66, type: 3}
   bleedSprite: {fileID: 0}
   weakSprite: {fileID: 0}

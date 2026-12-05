@@ -6,7 +6,7 @@ public class ManualTargetSideDrawer : PropertyDrawer
 {
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
-        if (IsUnderOtherEffects(property))
+        if (IsChosenByTargetMode(property))
         {
             return;
         }
@@ -24,7 +24,7 @@ public class ManualTargetSideDrawer : PropertyDrawer
 
     public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
     {
-        if (IsUnderOtherEffects(property))
+        if (IsChosenByTargetMode(property))
         {
             return -EditorGUIUtility.standardVerticalSpacing;
         }
@@ -32,9 +32,10 @@ public class ManualTargetSideDrawer : PropertyDrawer
         return EditorGUIUtility.singleLineHeight;
     }
 
-    //Other effects choose a target mode. The manual side only applies to the card's manual effect.
-    private static bool IsUnderOtherEffects(SerializedProperty property)
+    //A target mode already chooses who gets hit. The manual side only applies to the card's manual effect.
+    //Card other effects and enemy moves both sit on a property whose name contains "Effects".
+    private static bool IsChosenByTargetMode(SerializedProperty property)
     {
-        return property.propertyPath.Contains("OtherEffects");
+        return property.propertyPath.Contains("Effects");
     }
 }

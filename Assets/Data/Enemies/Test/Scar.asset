@@ -18,3 +18,30 @@ MonoBehaviour:
   <MaxHealth>k__BackingField: 20
   <AttackPower>k__BackingField: 8
   <Speed>k__BackingField: 80
+  <Moves>k__BackingField:
+  - <Effects>k__BackingField:
+    - <TargetMode>k__BackingField:
+        rid: 6151445518080016478
+      <Effect>k__BackingField:
+        rid: 6151445518080016490
+    - <TargetMode>k__BackingField:
+        rid: 6151445518080016478
+      <Effect>k__BackingField:
+        rid: 6151445518080016479
+  references:
+    version: 2
+    RefIds:
+    - rid: 6151445518080016478
+      type: {class: AllHeroesTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 6151445518080016479
+      type: {class: DealDamageEffect, ns: , asm: Assembly-CSharp}
+      data:
+        manualTargetSide: 0
+        damageAmount: 5
+    - rid: 6151445518080016490
+      type: {class: AddStatusEffectEffect, ns: , asm: Assembly-CSharp}
+      data:
+        manualTargetSide: 0
+        statusEffectType: 2
+        stackCount: 2
