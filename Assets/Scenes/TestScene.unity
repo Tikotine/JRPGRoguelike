@@ -4134,12 +4134,108 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardViewCreator
   cardViewPrefab: {fileID: 3451910494096993783, guid: 81e57c8fa43a4204d98ff36ca6411b4b, type: 3}
   overshootScale: {x: 1.1, y: 1.1, z: 1.1}
-  statusPrints: []
-  targetSidePrints: []
-  targetModePrints: []
+  statusPrints:
+  - statusEffectType: 0
+    printedText: Armor
+  - statusEffectType: 1
+    printedText: Bleed
+  - statusEffectType: 2
+    printedText: Dexterity
+  - statusEffectType: 3
+    printedText: Plating
+  - statusEffectType: 4
+    printedText: Poison
+  - statusEffectType: 5
+    printedText: Regeneration
+  - statusEffectType: 6
+    printedText: Reinforce
+  - statusEffectType: 7
+    printedText: Strength
+  - statusEffectType: 8
+    printedText: Surge
+  - statusEffectType: 9
+    printedText: Swift
+  - statusEffectType: 10
+    printedText: Thorns
+  - statusEffectType: 11
+    printedText: Vulnerable
+  - statusEffectType: 12
+    printedText: Weak
+  targetSidePrints:
+  - manualTargetSide: 0
+    printedText: an enemy
+  - manualTargetSide: 1
+    printedText: a hero
+  targetModePrints:
+  - targetMode:
+      rid: 8100000000000000001
+    printedText: all enemies
+  - targetMode:
+      rid: 8100000000000000002
+    printedText: all allies
+  - targetMode:
+      rid: 8100000000000000003
+    printedText: all heroes
+  - targetMode:
+      rid: 8100000000000000004
+    printedText: all opponents
+  - targetMode:
+      rid: 8100000000000000005
+    printedText: all characters
+  - targetMode:
+      rid: 8100000000000000006
+    printedText: yourself
+  - targetMode:
+      rid: 8100000000000000007
+    printedText: a random enemy
+  - targetMode:
+      rid: 8100000000000000008
+    printedText: a random hero
+  - targetMode:
+      rid: 8100000000000000009
+    printedText: a random ally
+  - targetMode:
+      rid: 8100000000000000010
+    printedText: a random opponent
+  - targetMode:
+      rid: 8100000000000000011
+    printedText: 
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 8100000000000000001
+      type: {class: AllEnemiesTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8100000000000000002
+      type: {class: AllAlliesTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8100000000000000003
+      type: {class: AllHeroesTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8100000000000000004
+      type: {class: AllOpponentsTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8100000000000000005
+      type: {class: AllTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8100000000000000006
+      type: {class: SelfTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8100000000000000007
+      type: {class: RandomEnemyTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8100000000000000008
+      type: {class: RandomHeroTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8100000000000000009
+      type: {class: RandomAllyTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8100000000000000010
+      type: {class: RandomOpponentTM, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8100000000000000011
+      type: {class: NoTM, ns: , asm: Assembly-CSharp}
+      data: 
 --- !u!1 &2044828230
 GameObject:
   m_ObjectHideFlags: 0

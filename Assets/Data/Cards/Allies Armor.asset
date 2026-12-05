@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e38edfc7df25483449965da24c9ecf74, type: 3}
   m_Name: Allies Armor
   m_EditorClassIdentifier: Assembly-CSharp::CardData
-  <Description>k__BackingField: Add <StackCount> <Status>
+  <Description>k__BackingField: Add <StackCount> <Status> <TargetMode>
   <Mana>k__BackingField: 1
   <Image>k__BackingField: {fileID: 21300000, guid: e3ded86fe9ad5144fbc48c104fd6e0b2, type: 3}
   <ManualTargetEffect>k__BackingField:
