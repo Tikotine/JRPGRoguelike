@@ -2,6 +2,7 @@ using DG.Tweening;
 using SerializeReferenceEditor;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.Audio.ControlContext;
 
 public class CardViewCreator : Singleton<CardViewCreator>
 {
@@ -32,6 +33,13 @@ public class CardViewCreator : Singleton<CardViewCreator>
     }
 
     //Replaces tokens in the card description with this card's data before the card view shows it
+    //ALL PARSER SHORTCUTS
+    //<Mana> The card's mana cost
+    //<StackCount> The status effect's stack count
+    //<DrawAmount> The draw effect's draw amount
+    //<Status> The status the card applies
+    //<TargetSide> The manual target side
+    //<TargetMode> The first other effect's target mode
     public string ParseDescription(Card card)
     {
         if (card == null || string.IsNullOrEmpty(card.Desciption))
