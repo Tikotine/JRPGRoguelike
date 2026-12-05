@@ -27,7 +27,7 @@ public class CardView : MonoBehaviour
     {
         Card = card;
         title.text = card.Title;
-        description.text = card.Desciption;
+        description.text = CardViewCreator.Instance != null ? CardViewCreator.Instance.ParseDescription(card) : card.Desciption;
         mana.text = card.Mana.ToString();
         imageSR.sprite = card.Image;
     }

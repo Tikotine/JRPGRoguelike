@@ -2979,6 +2979,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySystem
   enemyBoardView: {fileID: 2097949437}
+  moveEffectDelay: 1
 --- !u!1 &1577171782
 GameObject:
   m_ObjectHideFlags: 0
@@ -4133,6 +4134,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardViewCreator
   cardViewPrefab: {fileID: 3451910494096993783, guid: 81e57c8fa43a4204d98ff36ca6411b4b, type: 3}
   overshootScale: {x: 1.1, y: 1.1, z: 1.1}
+  statusPrints: []
+  targetSidePrints: []
+  targetModePrints: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2044828230
 GameObject:
   m_ObjectHideFlags: 0
