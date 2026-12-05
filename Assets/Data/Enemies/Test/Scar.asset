@@ -28,6 +28,11 @@ MonoBehaviour:
         rid: 6151445518080016478
       <Effect>k__BackingField:
         rid: 6151445518080016479
+  - <Effects>k__BackingField:
+    - <TargetMode>k__BackingField:
+        rid: 6151445518080016478
+      <Effect>k__BackingField:
+        rid: 6151445518080016479
   references:
     version: 2
     RefIds:
@@ -43,5 +48,5 @@ MonoBehaviour:
       type: {class: AddStatusEffectEffect, ns: , asm: Assembly-CSharp}
       data:
         manualTargetSide: 0
-        statusEffectType: 2
+        statusEffectType: 4
         stackCount: 2

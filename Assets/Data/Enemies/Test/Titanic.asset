@@ -28,6 +28,11 @@ MonoBehaviour:
         rid: 6151445518080016482
       <Effect>k__BackingField:
         rid: 6151445518080016483
+  - <Effects>k__BackingField:
+    - <TargetMode>k__BackingField:
+        rid: 6151445518080016482
+      <Effect>k__BackingField:
+        rid: 6151445518080016483
   references:
     version: 2
     RefIds:

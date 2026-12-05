@@ -162,6 +162,12 @@ public class EnemySystem : Singleton<EnemySystem>
             ActionSystem.Instance.AddReaction(applyRegenerationGA);
         }
 
+        int armorStacks = enemy.GetStatusEffectStacks(StatusEffectType.ARMOR);
+        if (armorStacks > 0)
+        {
+            enemy.RemoveStatusEffect(StatusEffectType.ARMOR, armorStacks);
+        }
+
         int platingStacks = enemy.GetStatusEffectStacks(StatusEffectType.PLATING);
         if (platingStacks > 0)
         {
