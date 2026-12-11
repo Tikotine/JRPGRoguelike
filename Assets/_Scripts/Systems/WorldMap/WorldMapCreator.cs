@@ -1,5 +1,4 @@
 using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,16 +15,17 @@ public class WorldMapCreator : Singleton<WorldMapCreator>
     [SerializeField] private float sidePadding = 90f;
     [SerializeField] private float roomSize = 58f;
     [SerializeField] private float pathThickness = 5f;
-    [SerializeField] private TMP_FontAsset labelFont;
 
-    [Header("Colors")]
-    [SerializeField] private Color monsterColor = new(0.62f, 0.16f, 0.14f, 1f);
-    [SerializeField] private Color eliteColor = new(0.72f, 0.32f, 0.08f, 1f);
-    [SerializeField] private Color bossColor = new(0.42f, 0.12f, 0.52f, 1f);
-    [SerializeField] private Color treasureColor = new(0.62f, 0.48f, 0.12f, 1f);
-    [SerializeField] private Color townColor = new(0.15f, 0.42f, 0.58f, 1f);
-    [SerializeField] private Color shopColor = new(0.16f, 0.48f, 0.28f, 1f);
-    [SerializeField] private Color eventColor = new(0.28f, 0.32f, 0.42f, 1f);
+    [Header("Location Sprites")]
+    [SerializeField] private Sprite monsterSprite;
+    [SerializeField] private Sprite eliteSprite;
+    [SerializeField] private Sprite bossSprite;
+    [SerializeField] private Sprite treasureSprite;
+    [SerializeField] private Sprite townSprite;
+    [SerializeField] private Sprite shopSprite;
+    [SerializeField] private Sprite eventSprite;
+
+    [Header("Paths")]
     [SerializeField] private Color pathColor = new(0.72f, 0.66f, 0.5f, 0.95f);
     [SerializeField] private Color selectedColor = new(0.95f, 0.86f, 0.45f, 1f);
 
@@ -127,8 +127,7 @@ public class WorldMapCreator : Singleton<WorldMapCreator>
         button.transition = Selectable.Transition.None;
 
         GameObject ringObject = CreateCircle("Ring", rect, roomSize + 16f, selectedColor, false);
-        GameObject iconObject = CreateCircle("Icon", rect, roomSize, ColorFor(room.Location), true);
-        CreateLabel(rect, MapLocationNames.Short(room.Location));
+        GameObject iconObject = CreateIcon(rect, room.Location);
 
         MapRoomView view = roomObject.AddComponent<MapRoomView>();
         button.targetGraphic = iconObject.GetComponent<Image>();
@@ -165,29 +164,31 @@ public class WorldMapCreator : Singleton<WorldMapCreator>
         return circleObject;
     }
 
-    private void CreateLabel(RectTransform parent, string text)
+    // The assigned sprite is the room. It is not tinted, so the art stays the color it was drawn.
+    private GameObject CreateIcon(RectTransform parent, MapLocation location)
     {
-        GameObject labelObject = new("Label", typeof(RectTransform));
-        labelObject.transform.SetParent(parent, false);
-        RectTransform rect = (RectTransform)labelObject.transform;
+        Sprite sprite = SpriteFor(location);
+        if (sprite == null)
+        {
+            Debug.LogError("WorldMapCreator is missing a sprite for " + MapLocationNames.Full(location) + ".");
+        }
+
+        GameObject iconObject = new("Icon", typeof(RectTransform));
+        iconObject.transform.SetParent(parent, false);
+        RectTransform rect = (RectTransform)iconObject.transform;
         rect.anchorMin = new Vector2(0.5f, 0.5f);
         rect.anchorMax = new Vector2(0.5f, 0.5f);
         rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.sizeDelta = new Vector2(roomSize + 8f, 24f);
+        rect.sizeDelta = new Vector2(roomSize, roomSize);
         rect.anchoredPosition = Vector2.zero;
 
-        labelObject.AddComponent<CanvasRenderer>();
-        TextMeshProUGUI label = labelObject.AddComponent<TextMeshProUGUI>();
-        if (labelFont != null)
-        {
-            label.font = labelFont;
-        }
-
-        label.text = text;
-        label.fontSize = 13f;
-        label.alignment = TextAlignmentOptions.Center;
-        label.color = Color.white;
-        label.raycastTarget = false;
+        iconObject.AddComponent<CanvasRenderer>();
+        Image image = iconObject.AddComponent<Image>();
+        image.sprite = sprite;
+        image.color = Color.white;
+        image.preserveAspect = true;
+        image.raycastTarget = true;
+        return iconObject;
     }
 
     // Floor 1 is the leftmost column. Later floors sit further right, inside the horizontal scroll.
@@ -199,26 +200,26 @@ public class WorldMapCreator : Singleton<WorldMapCreator>
         return new Vector2(x, y);
     }
 
-    private Color ColorFor(MapLocation location)
+    private Sprite SpriteFor(MapLocation location)
     {
         switch (location)
         {
             case MapLocation.MONSTER:
-                return monsterColor;
+                return monsterSprite;
             case MapLocation.ELITE:
-                return eliteColor;
+                return eliteSprite;
             case MapLocation.BOSS:
-                return bossColor;
+                return bossSprite;
             case MapLocation.TREASURE:
-                return treasureColor;
+                return treasureSprite;
             case MapLocation.TOWN:
-                return townColor;
+                return townSprite;
             case MapLocation.SHOP:
-                return shopColor;
+                return shopSprite;
             case MapLocation.EVENT:
-                return eventColor;
+                return eventSprite;
             default:
-                return monsterColor;
+                return monsterSprite;
         }
     }
 

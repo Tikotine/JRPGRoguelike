@@ -316,14 +316,13 @@ MonoBehaviour:
   sidePadding: 90
   roomSize: 58
   pathThickness: 5
-  labelFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  monsterColor: {r: 0.62, g: 0.16, b: 0.14, a: 1}
-  eliteColor: {r: 0.72, g: 0.32, b: 0.08, a: 1}
-  bossColor: {r: 0.42, g: 0.12, b: 0.52, a: 1}
-  treasureColor: {r: 0.62, g: 0.48, b: 0.12, a: 1}
-  townColor: {r: 0.15, g: 0.42, b: 0.58, a: 1}
-  shopColor: {r: 0.16, g: 0.48, b: 0.28, a: 1}
-  eventColor: {r: 0.28, g: 0.32, b: 0.42, a: 1}
+  monsterSprite: {fileID: 0}
+  eliteSprite: {fileID: 0}
+  bossSprite: {fileID: 0}
+  treasureSprite: {fileID: 0}
+  townSprite: {fileID: 0}
+  shopSprite: {fileID: 0}
+  eventSprite: {fileID: 0}
   pathColor: {r: 0.72, g: 0.66, b: 0.5, a: 0.95}
   selectedColor: {r: 0.95, g: 0.86, b: 0.45, a: 1}
 --- !u!114 &720000021
