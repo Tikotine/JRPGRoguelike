@@ -46,7 +46,15 @@ public class WorldMapSystem : Singleton<WorldMapSystem>
     {
         int safePathCount = pathCount < 1 ? 1 : pathCount;
         MapTemplate template = new(floorCount, columnCount, closedCells);
-        System.Random random = seed == 0 ? new System.Random() : new System.Random(seed);
+
+        // A loaded save keeps the run on one map. With no slot open, the inspector seed is used.
+        int runSeed = seed;
+        if (SaveLoadSystem.Instance != null && SaveLoadSystem.Instance.HasLoadedSlot)
+        {
+            runSeed = SaveLoadSystem.Instance.RunSeed;
+        }
+
+        System.Random random = runSeed == 0 ? new System.Random() : new System.Random(runSeed);
 
         Map = MapPathGenerator.Generate(template, safePathCount, random);
         MapLocationRules rules = new(monsterFloor, treasureFloor, townFloor, eliteAndTownMinFloor, noTownFloor);

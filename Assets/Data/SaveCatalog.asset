@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d5f0b2c3e9a4f7b0c1d4e6f8a2b3159, type: 3}
+  m_Name: SaveCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::SaveCatalog
+  heroes:
+  - {fileID: 11400000, guid: 8934220f0d3020544970b210853ef304, type: 2}
+  - {fileID: 11400000, guid: 65949d431775b4c46a22c6f8d6be8513, type: 2}
+  cards:
+  - {fileID: 11400000, guid: 8f384aaedc2b6f94092f132d1f14bcce, type: 2}
+  - {fileID: 11400000, guid: c3d90077fb80dd442a88a88e9be72a09, type: 2}
+  - {fileID: 11400000, guid: b50f890421d42cc4b91154830c389ebd, type: 2}
+  - {fileID: 11400000, guid: ef1d99d00a9e0734aa256bf39501759f, type: 2}
+  - {fileID: 11400000, guid: fc442d80391fe30409fc4ca157ee8875, type: 2}
+  - {fileID: 11400000, guid: 03c10b131fd53f34f85b1785a5f16ef4, type: 2}
+  - {fileID: 11400000, guid: 7141dc4f00a545846a78b6d4e6d4846d, type: 2}
+  - {fileID: 11400000, guid: 0cac9a08a35aa5a419b02e7db79a32ff, type: 2}
+  - {fileID: 11400000, guid: 4bf69e5c003d5434eaf9db9f425a8af1, type: 2}
+  - {fileID: 11400000, guid: 2ea7e3346b97af44e8b09035cd9b51ae, type: 2}
+  - {fileID: 11400000, guid: 48eb9e36c6fbf114cb257ac7126a1e30, type: 2}
+  - {fileID: 11400000, guid: 97721f9913ccf46499e7d6d286916a22, type: 2}
+  - {fileID: 11400000, guid: 3552ec8c37f909140994f3c21012cde2, type: 2}
+  - {fileID: 11400000, guid: 30568cad4cb9e6c4ba82d9081eea5083, type: 2}
+  - {fileID: 11400000, guid: cc0ce0352c386c34da48c5cdbcf1acc8, type: 2}
+  - {fileID: 11400000, guid: 83fe4ae432204714193a23cba9536fbe, type: 2}
+  - {fileID: 11400000, guid: 963a18869d9d30e4ea699d543016b3af, type: 2}
+  - {fileID: 11400000, guid: cac6f77eb128dd84ca8f4447490dd7a8, type: 2}
+  - {fileID: 11400000, guid: 80703d58936973e4f86cff1ecc60478d, type: 2}
+  perks:
+  - {fileID: 11400000, guid: b3e9ed467a303f94294e75ef004c93e4, type: 2}
