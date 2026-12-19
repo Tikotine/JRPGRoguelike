@@ -193,7 +193,7 @@ public class WorldMapUI : Singleton<WorldMapUI>
         CombatEncounterData encounter = EncounterOrderSystem.Instance.DrawMonsterEncounter();
         if (encounter != null)
         {
-            Debug.Log("Monster Encounter: " + encounter.name);
+            Debug.Log("Monster Encounter: " + encounter.name + ". XP: " + EncounterOrderSystem.Instance.CurrentXpReward + ". Gold: " + EncounterOrderSystem.Instance.CurrentGoldReward + ".");
         }
     }
 
@@ -208,7 +208,7 @@ public class WorldMapUI : Singleton<WorldMapUI>
         CombatEncounterData encounter = EncounterOrderSystem.Instance.DrawEliteEncounter();
         if (encounter != null)
         {
-            Debug.Log("Elite Encounter: " + encounter.name);
+            Debug.Log("Elite Encounter: " + encounter.name + ". XP: " + EncounterOrderSystem.Instance.CurrentXpReward + ". Gold: " + EncounterOrderSystem.Instance.CurrentGoldReward + ".");
         }
     }
 

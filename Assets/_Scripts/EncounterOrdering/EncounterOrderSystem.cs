@@ -37,6 +37,11 @@ public class EncounterOrderSystem : Singleton<EncounterOrderSystem>
     public CombatEncounterData CurrentCombatEncounter { get; private set; }
     public GameObject CurrentEventPrefab { get; private set; }
     public PerkData CurrentTreasurePerk { get; private set; }
+    // Rolled once when the encounter is drawn. Reward screens can read these after combat.
+    public int CurrentXpReward { get; private set; }
+    public int CurrentGoldReward { get; private set; }
+
+    private System.Random rewardRandom;
 
     // Leaves === SYSTEMS === at runtime so the drawn encounter can still be read after the combat scene loads.
     protected override void Awake()
@@ -69,6 +74,9 @@ public class EncounterOrderSystem : Singleton<EncounterOrderSystem>
         CurrentCombatEncounter = null;
         CurrentEventPrefab = null;
         CurrentTreasurePerk = null;
+        CurrentXpReward = 0;
+        CurrentGoldReward = 0;
+        rewardRandom = random;
 
         if (map == null || random == null)
         {
@@ -120,6 +128,7 @@ public class EncounterOrderSystem : Singleton<EncounterOrderSystem>
         }
 
         CurrentCombatEncounter = encounter;
+        RollCombatRewards(encounter);
         if (encounter == null)
         {
             Debug.LogError("No monster encounter is left in the act queues.");
@@ -132,12 +141,34 @@ public class EncounterOrderSystem : Singleton<EncounterOrderSystem>
     {
         CombatEncounterData encounter = eliteQueue.Count > 0 ? eliteQueue.Dequeue() : null;
         CurrentCombatEncounter = encounter;
+        RollCombatRewards(encounter);
         if (encounter == null)
         {
             Debug.LogError("No elite encounter is left in the act queue.");
         }
 
         return encounter;
+    }
+
+    // Rolls XP and gold from the encounter ranges. Later systems read CurrentXpReward and CurrentGoldReward.
+    private void RollCombatRewards(CombatEncounterData encounter)
+    {
+        CurrentXpReward = 0;
+        CurrentGoldReward = 0;
+        if (encounter == null)
+        {
+            return;
+        }
+
+        if (encounter.XpRewardRange != null)
+        {
+            CurrentXpReward = encounter.XpRewardRange.Roll(rewardRandom);
+        }
+
+        if (encounter.GoldRewardRange != null)
+        {
+            CurrentGoldReward = encounter.GoldRewardRange.Roll(rewardRandom);
+        }
     }
 
     public GameObject DrawEventPrefab()
