@@ -62,6 +62,16 @@ public class WorldMapSystem : Singleton<WorldMapSystem>
         AttachBoss(template, random);
         MapLocationAssigner.LogBrokenRules(Map, rules);
 
+        // The same seed that built the map also builds the encounter queues for this act.
+        if (EncounterOrderSystem.Instance == null)
+        {
+            Debug.LogError("EncounterOrderSystem is missing.");
+        }
+        else
+        {
+            EncounterOrderSystem.Instance.BuildQueues(Map, random);
+        }
+
         if (WorldMapCreator.Instance == null)
         {
             Debug.LogError("WorldMapCreator is missing.");

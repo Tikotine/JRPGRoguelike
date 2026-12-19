@@ -150,6 +150,7 @@ Transform:
   m_Children:
   - {fileID: 720000002}
   - {fileID: 810000012}
+  - {fileID: 730000002}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &638692885
@@ -1925,6 +1926,86 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveLoadSystem
   catalog: {fileID: 11400000, guid: c4e8a1d73f6b42c9e5a0b8d2f7c36154, type: 2}
+--- !u!1 &730000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 730000002}
+  - component: {fileID: 730000003}
+  m_Layer: 0
+  m_Name: EncounterOrderSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &730000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 553809612}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &730000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 730000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f3c2a71b84e4d6a9c1e5f7a2b8d3046, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EncounterOrderSystem
+  easyMonsterPool:
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e70, type: 2}
+    weight: 2
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e71, type: 2}
+    weight: 2
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e72, type: 2}
+    weight: 2
+  hardMonsterPool:
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e73, type: 2}
+    weight: 2
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e74, type: 2}
+    weight: 2
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e75, type: 2}
+    weight: 1
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e78, type: 2}
+    weight: 1
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e79, type: 2}
+    weight: 1
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e7a, type: 2}
+    weight: 2
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e7b, type: 2}
+    weight: 2
+  elitePool:
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e76, type: 2}
+    weight: 1
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e77, type: 2}
+    weight: 1
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e7c, type: 2}
+    weight: 1
+  - encounter: {fileID: 11400000, guid: c0e1a2b3c4d5e6f708192a3b4c5d6e7d, type: 2}
+    weight: 1
+  eventPool: []
+  treasurePool:
+  - perk: {fileID: 11400000, guid: b3e9ed467a303f94294e75ef004c93e4, type: 2}
+    weight: 1
+  easyMonsterEncounterCount: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
